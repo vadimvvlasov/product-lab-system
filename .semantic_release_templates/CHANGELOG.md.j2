@@ -4,7 +4,7 @@ All notable changes to Product Lab System will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-{% for version, release in context.history.items() %}
+{% for version, release in context.history.released.items() %}
 ## [{{ version }}] - {{ release.tagged_date.strftime("%Y-%m-%d") }}
 
 {% if release.elements.breaking %}
