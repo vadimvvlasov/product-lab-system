@@ -13,6 +13,7 @@ Before changing this repository, read `_docs/process.md` and the relevant role i
 - Process one Product Lab review issue at a time.
 - Use GitHub Issues labelled `product-lab-review` as the only active backlog for this workflow. Do not create a parallel local backlog.
 - Follow `_docs/process.md`; use the role contracts in `_docs/team/roles.md`.
+- Use conventional commits format for all commits: `<type>(<scope>): <subject>`. The commit type determines semantic version bump. See `_docs/commit-conventions.md` for types, scopes, and examples.
 - Preserve unrelated and pre-existing worktree changes. Never reset, stash, overwrite, or clean them.
 - Do not silently widen scope or change acceptance criteria during implementation.
 - QA is independent and read-only. An issue is not implementation-complete without QA `PASS` evidence.
