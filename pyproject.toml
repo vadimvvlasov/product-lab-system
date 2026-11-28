@@ -32,6 +32,7 @@ allow_zero_version = true
 commit_message = "chore: release v{version}"
 tag_format = "v{version}"
 changelog_file = "CHANGELOG.md"
+upload_to_vcs_release = true
 
 [tool.semantic_release.commit_parser_options]
 allowed_tags = ["feat", "fix", "docs", "test", "refactor", "chore", "style", "perf"]
@@ -43,4 +44,5 @@ match = "main"
 prerelease = false
 
 [tool.semantic_release.changelog]
+template_dir = ".semantic_release_templates"
 exclude_commit_patterns = []

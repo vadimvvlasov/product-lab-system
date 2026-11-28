@@ -65,3 +65,19 @@ flowchart TD
 ## Гибкость
 
 Это operating system, а не жёсткий календарь. Идея может пройти от сигнала к прототипу за день, если риск низкий и эксперимент измерим. Для чувствительных, юридических, финансовых или security-критичных функций требуется более строгая проверка независимо от скорости coding agent.
+
+
+## Разработка и версионирование
+
+Product Lab System использует автоматическое семантическое версионирование:
+
+- **Conventional commits**: все коммиты следуют формату `<type>(<scope>): <subject>` (см. `_docs/commit-conventions.md`)
+- **Git hook**: валидация формата коммитов перед commit (`.githooks/commit-msg`)
+- **Автоматические релизы**: GitHub Actions создаёт новую версию при каждом merge в `main`
+- **CHANGELOG**: генерируется автоматически из коммитов
+- **Версии**: следуют [Semantic Versioning](https://semver.org/) (major.minor.patch)
+
+**Текущая версия:** см. `pyproject.toml` или `graph_engine/version.py`
+
+**Workflow:** см. `_docs/process.md` для review-issue процесса и `_docs/versioning.md` для деталей версионирования.
+

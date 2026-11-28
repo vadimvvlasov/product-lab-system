@@ -1,0 +1,66 @@
+# CHANGELOG
+
+All notable changes to Product Lab System will be documented in this file.
+
+This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+{% for version, release in context.history.items() %}
+## [{{ version }}] - {{ release.tagged_date.strftime("%Y-%m-%d") }}
+
+{% if release.elements.breaking %}
+### ⚠ BREAKING CHANGES
+
+{% for commit_type, commits in release.elements.breaking.items() %}
+{% for commit in commits %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.breaking_descriptions %} {{ commit.breaking_descriptions[0] }}{% endif %}
+
+{% endfor %}
+{% endfor %}
+{% endif %}
+
+{% if release.elements.feature %}
+### Features
+
+{% for commit in release.elements.feature %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.commit.hexsha %} ([{{ commit.commit.hexsha[:7] }}]({{ context.repo_url }}/commit/{{ commit.commit.hexsha }})){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% if release.elements.fix %}
+### Bug Fixes
+
+{% for commit in release.elements.fix %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.commit.hexsha %} ([{{ commit.commit.hexsha[:7] }}]({{ context.repo_url }}/commit/{{ commit.commit.hexsha }})){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% if release.elements.documentation %}
+### Documentation
+
+{% for commit in release.elements.documentation %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.commit.hexsha %} ([{{ commit.commit.hexsha[:7] }}]({{ context.repo_url }}/commit/{{ commit.commit.hexsha }})){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% if release.elements.refactor %}
+### Code Refactoring
+
+{% for commit in release.elements.refactor %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.commit.hexsha %} ([{{ commit.commit.hexsha[:7] }}]({{ context.repo_url }}/commit/{{ commit.commit.hexsha }})){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% if release.elements.performance %}
+### Performance Improvements
+
+{% for commit in release.elements.performance %}
+- **{{ commit.scope }}:** {{ commit.descriptions[0] }}{% if commit.commit.hexsha %} ([{{ commit.commit.hexsha[:7] }}]({{ context.repo_url }}/commit/{{ commit.commit.hexsha }})){% endif %}
+
+{% endfor %}
+{% endif %}
+
+{% endfor %}
