@@ -44,5 +44,4 @@ match = "main"
 prerelease = false
 
 [tool.semantic_release.changelog]
-template_dir = ".semantic_release_templates"
 exclude_commit_patterns = []
