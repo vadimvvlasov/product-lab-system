@@ -5,15 +5,21 @@ project: "[[projects/anti-scope-creep/README|Anti-Scope Creep]]"
 idea: "[[idea-asc-001-contract-risk-review]]"
 method: outreach
 post_goal:
+assumption_tested: англоязычные digital-фрилансеры со свежей договорной проблемой ответят конкретным случаем и проверят свой договор в продукте
 track: business
-status: draft
+status: ready
 decision:
 signal:
-owner:
+owner: Vadim
 created: 2026-10-19
 launch_date:
 review_date:
+review_condition: 14 дней после первого контакта или исчерпан timebox_hours, что раньше
 timebox_hours: 6
+stop_rule: 0 ответов из 20 контактов через 7 дней после последнего сообщения при подтверждённой доставке
+exposure_floor: 20
+exposure_definition: лид exp-asc-004 со status ≠ found (первый контакт отправлен человеком)
+exposure:
 spent_hours:
 revenue:
 score_at_launch:
@@ -31,28 +37,34 @@ confidence_at_launch:
 ## Дизайн (G2)
 
 - **Сегмент:** англоязычные digital-фрилансеры.
-- ★ **Канал / триггер:** 9 свежих тредов о проблемных договорах — r/freelance, r/freelancing, r/webdev (лиды `status: found` с `experiment: [[exp-asc-004-outreach]]` в `leads.base`).
-- **Пилот:** стартовый floor для `outreach` в [[30-experiment]], § Экспозиция — 20 валидных контактов; здесь он снижен до 9 (число собранных лидов). Значение зафиксировано до старта и не снижается; результат пилота — максимум `more-evidence`, а не окончательное решение по каналу.
+- ★ **Канал / триггер:** 20 свежих тредов о проблемных договорах — r/freelance, r/freelancing, r/webdev, r/graphic_design и смежные (лиды `status: found` с `experiment: [[exp-asc-004-outreach]]` в `leads.base`).
+- **Экспозиция:** стартовый floor для `outreach` в [[30-experiment]], § Экспозиция — 20 валидных контактов (2026-12-11 поднят с 9 до 20 до старта, решение владельца). Значение зафиксировано до старта и не снижается.
 - **Минимальное изменение:** продукт не меняется.
 - **Основное действие:** анализ собственного договора в продукте.
-- ★ **Primary metric:** число лидов, дошедших до `user` (анализ своего договора), из 9 контактов; в воронке отдельно считаются содержательные ответы (L2) и согласия на разбор (L3).
+- ★ **Primary metric:** число лидов, дошедших до `user` (анализ своего договора), из 20 контактов; в воронке отдельно считаются содержательные ответы (L2) и согласия на разбор (L3).
 - **Guardrail metrics:** нарушения правил площадок, жалобы на спам.
-- **События аналитики:** воронка из `docs/analytics.md` по `utm_campaign` этого эксперимента.
+- **События аналитики:** воронка из `docs/analytics.md` по `utm_campaign=exp-asc-004`; по лиду — `utm_content=<lead_id>` (id, не ник). Запрос по лиду — в ASC #122.
 - ★ **Timebox (`timebox_hours`) / момент review:** 6 часов (стартовое значение для `outreach`, [[00-model]], § Правило остановки); review — через 14 дней после первого контакта или при исчерпании timebox, что раньше.
-- ★ **Порог продолжения:** не меньше 3 из 9 контактов ответили конкретным случаем (L2) или не меньше 2 согласились на разбор (L3). Значения — заготовка, не измеренный порог: калибруются после трёх закрытых экспериментов ([[00-model]], § Правило остановки).
-- ★ **Порог остановки:** 0 ответов из 9 контактов через 7 дней после последнего сообщения при подтверждённой доставке. Недоставленные или не открытые сообщения не считаются нулём спроса.
+- ★ **Порог продолжения:** не меньше 5 из 20 контактов ответили конкретным случаем (L2) или не меньше 3 согласились на разбор (L3). Значения — заготовка, не измеренный порог: калибруются после трёх закрытых экспериментов ([[00-model]], § Правило остановки).
+- ★ **Порог остановки:** 0 ответов из 20 контактов через 7 дней после последнего сообщения при подтверждённой доставке. Недоставленные или не открытые сообщения не считаются нулём спроса.
 - **Если inconclusive:** `more-evidence` (улучшить канал или сообщение), не `kill`; подряд второй `more-evidence` на этом канале — `park` или `kill` ([[experiment-s]]).
 
 ### Outreach (`outreach`)
 
-- **Лиды:** 20 штук со `status: found`, `experiment: [[exp-asc-004-outreach]]` в `leads.base`.
+- **Лиды:** 20 штук со `status: found`, `experiment: [[exp-asc-004-outreach]]` и `lead_id` в `leads.base`. На 2026-12-11 есть 10 (l01–l06, l08, l10, l11, l13).
+- **Условие `ready → live`:** 20 лидов собраны; у каждого пост открыт владельцем (`verified_by: human`) и ветка ещё жива; прод проверен в день отправки; правила DM по сабреддитам сверены. До этого сообщения не отправляются.
+- **Время отправки:** чтобы лид читал в 13:00–16:00 UTC, внутри часов работы сервиса; часы работы указать в DM.
 - **Площадки и их правила для личных сообщений:** проверить по каждому сабреддиту до старта.
 - **Публичный ответ (суть):** по делу разобрать риск в их ситуации и спросить, как они в итоге поступили — без ссылки, если правила её не допускают.
 - **Личное сообщение (черновик):** отправлять только после публичного ответа и если правила сабреддита допускают DM. Не больше 10 новых сообщений в день.
 
-  > Hi <handle>, saw your post about <конкретная ситуация из поста, одной фразой>. I'm building a small tool that flags risky clauses (unlimited revisions, pay-on-approval, uncapped liability) in contracts and suggests a reply to the client. Not selling anything. If you have a contract coming up, I'd be glad if you ran it through and told me what it missed. Feedback is just 3 short written questions, no calls. Your text isn't stored beyond analysis; details here: <ссылка на AI data policy>. How did your <ситуация> end up?
+  > Hi <handle>, saw your post about <конкретная ситуация из поста, одной фразой>. I'm building a small tool that flags risky clauses (unlimited revisions, pay-on-approval, uncapped liability) in contracts and suggests a reply to the client. Not selling anything. If you have a contract coming up, I'd be glad if you ran it through (<ссылка с UTM>) and told me what it missed. Feedback is just 3 short written questions, no calls. Your text isn't stored beyond analysis; details here: <ссылка на AI data policy>. How did your <ситуация> end up?
 
-  Заполнить `<…>` под каждого лида. Договор не просить присылать в личку.
+  Заполнить `<…>` под каждого лида. Договор не просить присылать в личку. Ссылка с UTM для лида:
+
+  `https://anti-scope-creep.vadimvlasov.workers.dev/?utm_source=reddit&utm_medium=dm&utm_campaign=exp-asc-004&utm_content=<lead_id>`
+
+  Для публичного ответа — `utm_medium=comment`, если правила сабреддита разрешают ссылку.
 - **Предложение до продукта:** не входит в этот эксперимент. Этап «назвать цену» проверяет другую гипотезу и оформляется отдельным экспериментом с собственными порогами ([[30-experiment]], § Режим предложения; поля — [[experiment-s]], § Режим предложения; вопросы разговора — [[customer-conversation]]). Результат должен делаться вручную сейчас; цену, срок и условия возврата задаёт владелец до предложения.
 - **Предложение без оплаты:** бесплатный разбор их следующего договора в продукте — в обмен на письменные ответы на 3 коротких вопроса (без звонков, асинхронно, в личке или в форме). Договор не пересылается в личку: человек загружает его сам, после ссылки на AI data policy.
 
