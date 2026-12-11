@@ -11,7 +11,7 @@ source_url: https://www.reddit.com/r/graphic_design/comments/1ya37ih/is_this_fre
 handle: Apprehensive_Share93
 found: 2026-12-07
 last_contact:
-next_step: до контакта открыть пост самому (verified_by: human); правила r/graphic_design на личные сообщения; сначала публичный полезный ответ, DM не раньше. Приоритет низкий, см. ограничения ниже
+next_step: "до контакта открыть пост самому (verified_by: human); правила r/graphic_design на личные сообщения; сначала публичный полезный ответ, DM не раньше. Приоритет низкий, см. ограничения ниже"
 next_date:
 ---
 
