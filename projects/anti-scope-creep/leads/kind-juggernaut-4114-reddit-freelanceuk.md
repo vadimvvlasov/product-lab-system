@@ -11,7 +11,7 @@ source_url: https://www.reddit.com/r/freelanceuk/comments/1ya7ivq/agency_refusin
 handle: Kind_Juggernaut_4114
 found: 2026-12-11
 last_contact:
-next_step: "до контакта открыть пост самому (verified_by: human) и проверить, жива ли ветка; правила r/freelanceuk на личные сообщения; сначала публичный полезный ответ, DM не раньше"
+next_step: "в день отправки проверить, что пост не удалён и не закрыт; правила r/freelanceuk на личные сообщения; сначала публичный полезный ответ, DM не раньше"
 next_date:
 ---
 
@@ -21,7 +21,7 @@ next_date:
 
 ## Боль из исходного поста
 
-Пост 2026-12-01. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Agency refusing to pay my full freelance invoice despite having a signed contract. Has anyone experienced this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал, `verified_by: human` не заполнено.
+Пост 2026-12-01. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Agency refusing to pay my full freelance invoice despite having a signed contract. Has anyone experienced this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал. Владелец открыл страницу на Reddit и сохранил клиппинг сам (подтверждено владельцем 2026-12-11): `verified_by: human`; ветка на 2026-12-11 была доступна.
 
 Около месяца работал на креативное агентство по подписанному договору (роль, ставки, условия оплаты, 2 недели уведомления). Агентство сократило работу, сначала пыталось не соблюсти уведомление, потом заявило, что ждало уровня Design Lead, а не Digital Designer. Директор потребовал снизить счёт на 50%, полный счёт не согласовывают.
 
@@ -39,3 +39,4 @@ next_date:
 ## История контактов
 
 - 2026-12-11 — найден в клиппингах sweep 2026-12, контакта не было
+- 2026-12-11 — владелец подтвердил: страница открыта им на Reddit, клиппинг сохранён с неё (`verified_by: human`)

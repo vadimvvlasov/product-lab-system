@@ -11,7 +11,7 @@ source_url: https://www.reddit.com/r/Freelancers/comments/1y6loyp/client_sent_a_
 handle: Hopeful_Business3120
 found: 2026-12-11
 last_contact:
-next_step: "до контакта открыть пост самому (verified_by: human) и проверить, жива ли ветка; правила r/Freelancers на личные сообщения; сначала публичный полезный ответ, DM не раньше"
+next_step: "в день отправки проверить, что пост не удалён и не закрыт; правила r/Freelancers на личные сообщения; сначала публичный полезный ответ, DM не раньше"
 next_date:
 ---
 
@@ -21,7 +21,7 @@ next_date:
 
 ## Боль из исходного поста
 
-Пост 2026-11-27. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Client sent a GitHub repo mid-project and wants me to _migrate_ it. Not in the agreed scope. How do I handle this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал, `verified_by: human` не заполнено.
+Пост 2026-11-27. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Client sent a GitHub repo mid-project and wants me to _migrate_ it. Not in the agreed scope. How do I handle this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал. Владелец открыл страницу на Reddit и сохранил клиппинг сам (подтверждено владельцем 2026-12-11): `verified_by: human`; ветка на 2026-12-11 была доступна.
 
 Клиент заплатил вперёд за phase 1 с ограниченным набором функций. На этапе технического дизайна прислал чужой GitHub-проект из Instagram и просит «мигрировать» его.
 
@@ -40,3 +40,4 @@ next_date:
 ## История контактов
 
 - 2026-12-11 — найден в клиппингах sweep 2026-12, контакта не было
+- 2026-12-11 — владелец подтвердил: страница открыта им на Reddit, клиппинг сохранён с неё (`verified_by: human`)

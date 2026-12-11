@@ -11,7 +11,7 @@ source_url: https://www.reddit.com/r/graphic_design/comments/1y4np4m/client_ends
 handle: roasted_pistacchio
 found: 2026-12-11
 last_contact:
-next_step: "до контакта открыть пост самому (verified_by: human) и проверить, жива ли ветка; правила r/graphic_design на личные сообщения; сначала публичный полезный ответ, DM не раньше"
+next_step: "в день отправки проверить, что пост не удалён и не закрыт; правила r/graphic_design на личные сообщения; сначала публичный полезный ответ, DM не раньше"
 next_date:
 ---
 
@@ -21,7 +21,7 @@ next_date:
 
 ## Боль из исходного поста
 
-Пост 2026-11-25. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Client ends branding project after weeks of silence and uncertainty, how would you handle this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал, `verified_by: human` не заполнено.
+Пост 2026-11-25. Текст взят из клиппинга `~/Downloads/asc-sweep-2026-12/Client ends branding project after weeks of silence and uncertainty, how would you handle this_.md`, сохранённого владельцем 2026-12-11; страницу я не открывал. Владелец открыл страницу на Reddit и сохранил клиппинг сам (подтверждено владельцем 2026-12-11): `verified_by: human`; ветка на 2026-12-11 была доступна.
 
 Брендинг-проект: три направления логотипа, палитра, типографика. После презентации клиентка сменила направление (новый логотип, новое имя). Дизайнер назвал доплату, после чего недели тишины и отказ от проекта.
 
@@ -37,3 +37,4 @@ next_date:
 ## История контактов
 
 - 2026-12-11 — найден в клиппингах sweep 2026-12, контакта не было
+- 2026-12-11 — владелец подтвердил: страница открыта им на Reddit, клиппинг сохранён с неё (`verified_by: human`)
