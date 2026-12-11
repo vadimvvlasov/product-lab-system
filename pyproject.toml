@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pls-graph-engine"
-version = "0.3.0"
+version = "0.3.1"
 description = "Project-agnostic DAG workflow execution engine for Product Lab System"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0"]
