@@ -1,5 +1,6 @@
 ---
 kind: lead
+lead_id: l05
 project: "[[projects/anti-scope-creep/README|Anti-Scope Creep]]"
 idea: "[[idea-asc-001-contract-risk-review]]"
 experiment: "[[exp-asc-004-outreach]]"

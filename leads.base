@@ -11,6 +11,7 @@ views:
         - next_date <= today()
     order:
       - file.name
+      - lead_id
       - project
       - status
       - next_step
@@ -23,6 +24,7 @@ views:
     name: Воронка лидов
     order:
       - file.name
+      - lead_id
       - project
       - experiment
       - segment
@@ -39,6 +41,7 @@ views:
         - status == "found"
     order:
       - file.name
+      - lead_id
       - project
       - segment
       - channel
