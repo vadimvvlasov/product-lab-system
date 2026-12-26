@@ -4,6 +4,82 @@ filters:
     - kind == "idea" || kind == "experiment" || kind == "project"
 views:
   - type: table
+    name: Сейчас в работе
+    filters:
+      and:
+        - kind == "experiment"
+        - status == "ready" || status == "building" || status == "live"
+    order:
+      - file.name
+      - project
+      - idea
+      - method
+      - track
+      - status
+      - timebox_hours
+      - spent_hours
+      - owner
+      - review_date
+    sort:
+      - property: review_date
+        direction: ASC
+  - type: table
+    name: Ждёт решения
+    filters:
+      and:
+        - '(kind == "experiment" && status == "review") || (kind == "project" && !blocked_by.isEmpty())'
+    order:
+      - file.name
+      - kind
+      - project
+      - status
+      - decision
+      - blocked_by
+      - next_action
+      - owner
+      - review_date
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Действия/просрочено
+    filters:
+      and:
+        - '(kind == "project" && !next_action.isEmpty()) || (kind == "experiment" && !(status == "closed" || status == "parked" || status == "killed") && review_date < today()) || (kind == "idea" && (status == "testing" || status == "researching") && budget_until < today())'
+    order:
+      - file.name
+      - kind
+      - project
+      - status
+      - next_action
+      - next_action_due
+      - blocked_by
+      - review_date
+      - budget_until
+      - owner
+    sort:
+      - property: next_action_due
+        direction: ASC
+  - type: table
+    name: Эффект по проектам
+    filters:
+      and:
+        - kind == "project"
+    order:
+      - file.name
+      - id
+      - stage
+      - north_star
+      - portfolio_north_star
+      - month_hours_budget
+      - paying_customers
+      - revenue_total
+      - last_movement_at
+      - verified_at
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
     name: Пул идей
     filters:
       and:
@@ -26,27 +102,6 @@ views:
       - property: weeks_to_revenue
         direction: ASC
   - type: table
-    name: Идеи
-    filters:
-      and:
-        - kind == "idea"
-    order:
-      - file.name
-      - project
-      - status
-      - track
-      - score
-      - confidence
-      - test_cost
-      - portfolio_value
-      - weeks_to_revenue_low
-      - weeks_to_revenue_high
-      - weeks_to_revenue_basis
-      - review_date
-    sort:
-      - property: score
-        direction: DESC
-  - type: table
     name: C в тесте
     filters:
       and:
@@ -60,128 +115,6 @@ views:
       - score
       - test_cost
       - budget_until
-      - owner
-  - type: table
-    name: Эксперименты в работе
-    filters:
-      and:
-        - kind == "experiment"
-        - status != "closed"
-    order:
-      - file.name
-      - project
-      - idea
-      - method
-      - track
-      - status
-      - timebox_hours
-      - spent_hours
-      - review_date
-    sort:
-      - property: review_date
-        direction: ASC
-  - type: table
-    name: Review просрочен
-    filters:
-      and:
-        - kind == "experiment"
-        - review_date < today()
-        - '!(status == "closed" || status == "parked" || status == "killed")'
-    order:
-      - file.name
-      - kind
-      - status
-      - owner
-      - review_date
-    sort:
-      - property: review_date
-        direction: ASC
-  - type: table
-    name: Portfolio без timebox
-    filters:
-      and:
-        - kind == "experiment"
-        - track == "portfolio"
-        - timebox_hours.isEmpty()
-    order:
-      - file.name
-      - kind
-      - status
-      - owner
-  - type: table
-    name: Перерасход времени
-    filters:
-      and:
-        - kind == "experiment"
-        - status != "closed"
-        - spent_hours >= timebox_hours
-    order:
-      - file.name
-      - status
-      - timebox_hours
-      - spent_hours
-      - owner
-  - type: table
-    name: Live без timebox/review
-    filters:
-      and:
-        - kind == "experiment"
-        - status == "live"
-        - timebox_hours.isEmpty() || (review_date.isEmpty() && review_condition.isEmpty())
-    order:
-      - file.name
-      - project
-      - idea
-      - method
-      - timebox_hours
-      - review_date
-      - review_condition
-      - owner
-  - type: table
-    name: Без review date
-    filters:
-      and:
-        - kind == "experiment"
-        - status != "closed"
-        - review_date.isEmpty() && review_condition.isEmpty()
-    order:
-      - file.name
-      - project
-      - status
-      - timebox_hours
-      - review_date
-      - review_condition
-      - owner
-  - type: table
-    name: Эксперименты без timebox/review
-    filters:
-      and:
-        - kind == "experiment"
-        - status != "draft"
-        - status != "closed"
-        - timebox_hours.isEmpty() || (review_date.isEmpty() && review_condition.isEmpty()) || stop_rule.isEmpty() || owner.isEmpty()
-    order:
-      - file.name
-      - project
-      - status
-      - timebox_hours
-      - review_date
-      - review_condition
-      - stop_rule
-      - owner
-  - type: table
-    name: Идеи без бюджета
-    filters:
-      and:
-        - kind == "idea"
-        - status == "testing" || status == "researching"
-        - budget_until.isEmpty() || budget_signal.isEmpty()
-    order:
-      - file.name
-      - project
-      - status
-      - budget_until
-      - budget_signal
       - owner
   - type: table
     name: Калибровка
@@ -205,22 +138,6 @@ views:
       - property: review_date
         direction: DESC
   - type: table
-    name: Закрытые без чисел
-    filters:
-      and:
-        - kind == "experiment"
-        - status == "closed"
-        - primary_result.isEmpty() || decision_reason.isEmpty()
-    order:
-      - file.name
-      - idea
-      - method
-      - decision
-      - exposure
-      - primary_result
-      - decision_reason
-      - owner
-  - type: table
     name: Доходность
     filters:
       and:
@@ -239,30 +156,6 @@ views:
       - property: idea
         direction: ASC
   - type: table
-    name: Часы portfolio
-    filters:
-      and:
-        - kind == "experiment"
-        - track == "portfolio"
-    order:
-      - file.name
-      - project
-      - status
-      - timebox_hours
-      - spent_hours
-  - type: table
-    name: Проект без бюджета часов
-    filters:
-      and:
-        - kind == "project"
-        - month_hours_budget.isEmpty()
-    order:
-      - file.name
-      - status
-      - north_star
-      - portfolio_north_star
-      - month_hours_budget
-  - type: table
     name: "Portfolio: неизвестные часы"
     filters:
       and:
@@ -278,30 +171,14 @@ views:
       - spent_hours
       - owner
   - type: table
-    name: Без spent_hours
+    name: Проект без бюджета часов
     filters:
       and:
-        - kind == "experiment"
-        - status != "draft"
-        - spent_hours.isEmpty()
+        - kind == "project"
+        - month_hours_budget.isEmpty()
     order:
       - file.name
-      - project
-      - track
       - status
-      - timebox_hours
-      - spent_hours
-      - owner
-  - type: table
-    name: Бюджет идеи истёк
-    filters:
-      and:
-        - kind == "idea"
-        - status == "testing" || status == "researching"
-        - budget_until < today()
-    order:
-      - file.name
-      - project
-      - budget_signal
-      - budget_until
-      - owner
+      - north_star
+      - portfolio_north_star
+      - month_hours_budget
