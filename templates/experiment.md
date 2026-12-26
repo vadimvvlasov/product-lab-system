@@ -33,7 +33,7 @@ confidence_at_launch:
 
 # [EXP-ID]: [название]
 
-> Значения полей: `method`, `status`, `decision`, `track`, `signal` — [[00-model]]. При запуске скопировать score и confidence идеи в `score_at_launch` / `confidence_at_launch`; часы вести в `spent_hours`; пустой `spent_hours` — `unknown`, не `0`. `post_goal` — только для `method: post`, значения — [[00-model]], § Цель поста. Правила — [[30-experiment]]. Секции, помеченные методом, для других методов удалить. ★ — обязательный минимум для теста стоимости S: гипотеза и поля со ★ в «Дизайне»; для M/L обязательна вся секция «Дизайн». Для любого `ready`/`live` обязательны `timebox_hours > 0`, `review_date` или `review_condition`, `stop_rule` и `owner`; `draft` — исключение. `signal` — качественная сила свидетельства; числа исхода ведутся отдельно в `exposure` и `primary_result`. `delivery_status` — `delivered | partial | failed`; `payment_type` — `none | pilot | subscription | one-time`; `pilot` — оплата за выполнимую услугу по [[00-model]], § Правило оплаты; `refunded` — yes/no. G1 — только для `method: feature | launch` перед `ready → building`; методы без кода (`research | outreach | post | demo | concierge | quality`) идут `ready → live` без `building`; G3 — только для `feature | launch`; G4 — `review → closed`. Для `quality` заполняется секция «Quality»; `primary_result` включает сравнение с baseline, а `decision: scale` означает keep/roll out технического решения, не коммерческое масштабирование. Для следующего шага после business/portfolio `scale` заполняется секция «Scale-шаг»; без неё `decision: scale` в этих треках не ставится.
+> Значения полей и правила — [[00-model]], [[30-experiment]]. `post_goal` — только для `method: post`, значения — [[00-model]], § Цель поста. Секции, помеченные методом, для других методов удалить. ★ — обязательный минимум для теста стоимости S: гипотеза и поля со ★ в «Дизайне»; для M/L обязательна вся секция «Дизайн». `delivery_status` — `delivered | partial | failed`; `payment_type` — `none | pilot | subscription | one-time`, `pilot` — [[00-model]], § Правило оплаты; `refunded` — yes/no.
 
 ## Гипотеза (G2, ★)
 
@@ -42,7 +42,7 @@ confidence_at_launch:
 ## Дизайн (G2)
 
 - **Сегмент:** кто именно должен выполнить действие?
-- **Какое критическое допущение проверяет этот тест:** `assumption_tested` из карточки идеи; если тест его не покрывает, это записано явно.
+- **Какое критическое допущение проверяет этот тест:** `assumption_tested` из карточки идеи; [[20-screen]], § Выбор.
 - ★ **Канал / триггер:** как человек узнает об эксперименте?
 - **Минимальное изменение:** что именно будет доступно?
 - **Out of scope:**
@@ -60,7 +60,7 @@ confidence_at_launch:
 - ★ **Порог продолжения:**
 - ★ **Порог остановки:**
 - **Если inconclusive:**
-- **Если timebox истёк:** сначала доставка, затем экспозиция, затем результат; без подтверждённой доставки — `more-evidence`, не `kill`.
+- **Если timebox истёк:** [[00-model]], § Правило остановки; [[30-experiment]], § Review и решение.
 - **Rollback / feature flag** (`feature | launch`): как быстро выключить или вернуться к прежнему поведению.
 
 ### Outreach (`outreach`)
@@ -101,7 +101,7 @@ confidence_at_launch:
 - **Бюджет и review:** `timebox_hours`, `review_date` / `review_condition`.
 - **Что не масштабируем в этом шаге:**
 
-Для `portfolio` поля L4/L5 и канал можно отметить `n/a`; бюджет, review и то, какой артефакт используем/развиваем, обязательны.
+Для `portfolio` — [[30-experiment]], § Масштабирование.
 
 ## Риски
 
@@ -123,7 +123,7 @@ confidence_at_launch:
 
 - **Дата review:**
 - **Канал / кампания, период:**
-- **Подряд `more-evidence` на этом канале:** 0 / 1 / 2+ (с учётом предыдущих экспериментов на этом канале; на втором — решение `park` или `kill`, а не продление)
+- **Подряд `more-evidence` на этом канале:** 0 / 1 / 2+; правило — [[00-model]], § Правило остановки.
 - **Доставка (`delivery_status`):** delivered / partial / failed — чем подтверждена независимо:
 - **Экспозиция (`exposure`) / floor:** сколько квалифицированных людей увидели предложение из заранее заданного `exposure_floor`; по определению `exposure_definition`.
 - **Primary result:** числитель / знаменатель (или значение) по primary metric:
@@ -146,11 +146,11 @@ confidence_at_launch:
 
 **Самый сильный сигнал:** L_ — пример:
 
-**Деньги и часы:** `cash_cost_usd` — прямые денежные затраты (реклама, платные данные, подрядчики; не часы). `revenue` — gross-выручка. Чистый доход на час: `(revenue - cash_cost_usd) / spent_hours`. Потрачено `spent_hours` из `timebox_hours`.
+**Деньги и часы:** `cash_cost_usd`, `revenue`, `spent_hours` — [[00-model]], § Доходность.
 
-**Платёж:** `payment_type` = none / pilot / subscription / one-time; `refunded` = yes / no; сколько платящих и сколько повторили использование.
+**Платёж:** `payment_type` = none / pilot / subscription / one-time; `refunded` = yes / no; число платящих и повторов — [[30-experiment]], § Измерение.
 
-**Прогноз vs исход:** `score_at_launch` / `confidence_at_launch` → `primary_result` при `exposure`, затем `decision` и `decision_reason`; `signal` — качественная сила, не замена числам. Что скринер переоценил или недооценил:
+**Прогноз vs исход:** `score_at_launch`, `confidence_at_launch`, `primary_result`, `exposure` — [[20-screen]], § Калибровка. Что скринер переоценил или недооценил:
 
 **Ключевые цитаты / темы:**
 
