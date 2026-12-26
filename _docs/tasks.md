@@ -1,0 +1,39 @@
+# Lead automation backlog
+
+Tasks are ordered by priority. Task 1 creates the package used by the later tasks; all later tasks are intentionally small, self-contained, and read-only with respect to Product Lab records and external platforms. No task may send messages, publish content, mark human verification, or change experiment/lead decisions on its own.
+
+## 1. Set up an empty project with a passing test
+Goal: Create an empty Python project for lead-automation tooling with one passing test.
+Description: Add a new `pls_lead_ops` package with an empty `__init__.py` and `tests/pls_lead_ops/test_smoke.py` that imports the package and runs a trivial assertion under the repository's existing Python 3.11 + pytest setup. Update `pyproject.toml` so `pls_lead_ops*` is included in package discovery and `tests/pls_lead_ops` is in pytest `testpaths`; verify with `pytest tests/pls_lead_ops` and the full `pytest` suite. Do not add CLI commands, dependencies, or application logic yet.
+
+## 2. Collect Hacker News candidates from the Algolia API
+Goal: Read public Hacker News posts and comments as structured lead candidates without contacting anyone.
+Description: Implement `python -m pls_lead_ops.hn_collect` with repeatable `--query`, optional `--tags` (`story` or `comment`), `--limit`, and `--output`; it calls `https://hn.algolia.com/api/v1/search` without authentication, strips HTML and unescapes entities for a short excerpt, and emits JSON Lines records with `source: "hn"`, `source_id` equal to the Algolia `objectID`, `url` equal to `https://news.ycombinator.com/item?id=<objectID>`, `author`, `created_at`, `title` from `title` or `story_title`, `excerpt`, and `query`. Deduplicate results by `source_id` across repeated queries, keep tests fully mocked with local fixtures, and do not edit `inbox.md`, post replies, or contact anyone.
+
+## 3. Validate Product Lab records with a linter
+Goal: Report Product Lab record inconsistencies before they block experiments or reviews.
+Description: Implement `python -m pls_lead_ops.lint --repo <path>` that parses YAML front matter in `projects/*/ideas/*.md`, `projects/*/experiments/*.md`, and `projects/*/leads/*.md`, plus Markdown evidence tables under `projects/*/evidence/*.md`, and prints human-readable errors and warnings with file paths. Report at least these issues using the rules in `system/00-model.md`, `templates/evidence.md`, and `templates/lead.md`: a `testing` idea missing any of `score`, `confidence`, `test_cost`, `budget_until`, or `budget_signal`; a `ready`/`building`/`live` experiment missing `owner`, positive `timebox_hours`, `stop_rule`, or both review date and review condition; a `found` lead missing `source_url` or having empty `next_date`/`next_step`; and evidence rows with missing `verified_by`/`verified_at` or with `source_type` in `vendor`/`SEO`/`LLM` assigned `signal: L2`. Keep the tool strictly read-only, exit non-zero only for errors (not warnings), and cover each rule with pytest fixtures.
+
+## 4. Generate a lead funnel and next-step report
+Goal: Produce a read-only Markdown report of lead funnel, channel mix, experiment exposure, and due follow-ups.
+Description: Implement `python -m pls_lead_ops.lead_report --repo <path> [--project <slug>] [--today YYYY-MM-DD] [--output <path>]` scanning `projects/*/leads/*.md` and `projects/*/experiments/*.md` and outputting deterministic Markdown with lead counts by `status`, `channel`, and `experiment`; exposure against each experiment's `exposure_floor`; leads with missing or overdue `next_date`; and ideas or experiments whose `budget_until` or `review_date` has passed. Show numerator and denominator where a ratio is given, leave missing values as `unknown` rather than `0`, write nothing unless `--output` is provided, and cover statuses, multiple experiments, dates, and empty `next_date` with temporary-directory fixtures.
+
+## 5. Draft an experiment review from stored records
+Goal: Prepare a factual Markdown review draft for one experiment without making decisions.
+Description: Implement `python -m pls_lead_ops.experiment_review --experiment <path> --repo <path> --today YYYY-MM-DD` that reads the experiment's front matter/body and its linked leads (matched through the `experiment` wikilink or basename), then prints a Markdown draft containing the experiment window, `timebox_hours` and `spent_hours`, `exposure` versus `exposure_floor`, lead status counts, whether the stop-rule observation window has elapsed, and the canonical reminder that insufficient exposure means `more-evidence`, not `kill`. Leave `decision`, statuses, and evidence untouched, clearly separate facts from blank human-decision fields, and test under-floor, met-floor, expired-timebox, and missing-data fixtures.
+
+## 6. Generate human-reviewable outreach drafts
+Goal: Render public-reply and direct-message drafts for a qualified lead without sending or posting anything.
+Description: Implement `python -m pls_lead_ops.draft_outreach --lead <path> --experiment <path> --out <path>` using `templates/lead.md`, `templates/experiment-s.md`, and the outreach wording/UTM convention in `system/30-experiment.md` and the experiment file; fill the lead's handle, channel, `lead_id`, short excerpt, and experiment URL into separate public-reply and DM sections. Include a checklist that a human must open and verify the post, check the platform's contact rules, avoid requesting documents/PII in DM, and remember the 10-new-messages-per-day limit, and build UTM links with `utm_source=<channel>`, `utm_medium=dm|comment`, `utm_campaign=<experiment id>`, and `utm_content=<lead id>`. Never send, post, change lead status, or edit contact history; test rendered sections and UTM encoding with fixtures.
+
+## 7. Draft an evidence-table row from a Hacker News item
+Goal: Prefill one unverified evidence row from a public HN item for a human to review.
+Description: Implement `python -m pls_lead_ops.evidence_draft --item <id-or-url>` that fetches `https://hn.algolia.com/api/v1/items/{id}` read-only and prints a single Markdown table row matching the columns in `templates/evidence.md`, prefilled with the item URL, author, date, verbatim excerpt, `source_type: community`, `signal: L_`, and empty `verified_by`/`verified_at`. Mark the output clearly as an unverified draft, never write files or emit `verified_by: human`, and test HTML entities, missing fields, and a mocked API response.
+
+## 8. Import saved F5Bot alerts as candidates
+Goal: Convert saved F5Bot alert emails or text exports into deduplicated candidate records without contacting anyone.
+Description: Implement `python -m pls_lead_ops.f5bot_import --input <file-or-directory> [--output <path>]` accepting saved F5Bot alert messages (`.eml` and plain-text exports), extracting the alert keyword if present and public Reddit/Hacker News URLs from HTML or text bodies, and emitting JSON Lines records with the same shape as the HN collector (`source: "f5bot"`, canonical URL as `source_id` and `url`, `author`, `created_at`, `title`, `excerpt`, `query`). Deduplicate by canonical URL, skip messages with no supported public URL, never fetch followed links or reply, and test synthetic `.eml`/text fixtures covering HTML entities, duplicate links, and missing fields.
+
+## 9. Record Wikipedia Pageviews trend snapshots
+Goal: Produce a dated, read-only trend snapshot for a list of Wikipedia articles.
+Description: Implement `python -m pls_lead_ops.pageviews --articles <file> --start YYYYMMDD --end YYYYMMDD [--output <path>]` where each input line is `language/project/article`; call the Wikimedia Pageviews API for each article and output the exact request URLs, retrieval date, and monthly view counts as JSON or Markdown. Report invalid or missing articles without inventing zeroes, keep the tool read-only with no scheduling or automatic lead creation, and test with mocked API responses plus an HTTP-error/empty-series fixture.
