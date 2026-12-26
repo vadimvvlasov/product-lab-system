@@ -2,10 +2,16 @@
 kind: project
 id: ASC
 status: active
+stage: Experiment
+next_action: "Владелец: подтвердить express-оценку IDEA-ASC-001 (R1.3a)"
+next_action_due: 2026-12-28
+blocked_by: "До первых DM: R2.0 (ASC #176, #167) и R1.4 (human-проверка лидов)"
+last_movement_at: 2026-12-12
 production: https://anti-scope-creep.vadimvlasov.workers.dev/
 repository: https://github.com/vadimvvlasov/anti-scope-creep/
 verified_at: 2026-10-19
 north_star: paying_customers
+month_hours_budget: 10
 paying_customers: 0
 revenue_total: 0
 ---
@@ -95,5 +101,9 @@ revenue_total: 0
 - **Portfolio:** хороший eval pipeline, безопасный text-to-SQL agent, воспроизводимый LoRA benchmark, documented architecture.
 
 Обе цели допустимы, но отчётность и решения по ним ведутся отдельно. Сводка экспериментов — [[registry.base]], лидов — [[leads.base]] (заметки в `leads/`).
+
+## Бюджет часов
+
+`month_hours_budget: 10` ч/мес (решение владельца 2026-12-21, #45 R1.1b). Бюджет выделен на всю работу по проекту, а не только на эксперименты; плановая и фактическая доли портфельных часов считаются от него ([[00-model]], § Учёт портфельных часов).
 
 **Главная метрика:** `paying_customers`; до релиза платной функции — пользователи с L4 из outreach.
